@@ -1,3 +1,4 @@
+
 type Razeni = "Delka stahovani vzestupne" | "Delka stahovani sestupne" | "jmeno";
 
 interface ZaznamStahovani {
@@ -11,7 +12,7 @@ interface ZaznamStahovani {
 const zaznamy: ZaznamStahovani[] = [];
 
 function vypocitejDobu(velikost: number, rychlost: number, rychlostDisku: number): number {
-    const dobaStahovani = (velikost * 1024) / rychlost;
+    const dobaStahovani = (velikost * 1024 * 8) / rychlost;
     const dobaZapisu = (velikost * 1024) / rychlostDisku;
 
     return Math.max(dobaStahovani, dobaZapisu) / 3600;
@@ -20,7 +21,7 @@ function vypocitejDobu(velikost: number, rychlost: number, rychlostDisku: number
 const formular = document.querySelector("#bmi-form") as HTMLFormElement;
 const jmenoInput = document.querySelector("#nazev_souboru") as HTMLInputElement;
 const velikostInput = document.querySelector("#velikost") as HTMLInputElement;
-const rychlostInput = document.querySelector("#vyska") as HTMLInputElement;
+const rychlostInput = document.querySelector("#rychlost") as HTMLInputElement;
 const rychlostDiskuInput = document.querySelector("#rychlostDisku") as HTMLInputElement;
 const razeniInput = document.querySelector("#razeni") as HTMLSelectElement;
 const radky = document.querySelector("#radky") as HTMLTableSectionElement;
@@ -42,7 +43,7 @@ function seradZaznamy(): void {
     }
 
     if (razeni === "jmeno") {
-        zaznamy.sort((a, b) => a.nazev.localeCompare(b.nazev));
+        zaznamy.sort((a, b) => a.nazev.localeCompare(b.nazev, "cs"));
     }
 }
 
@@ -57,7 +58,7 @@ function vykresliTabulku(): void {
             String(index + 1),
             zaznam.nazev,
             zaznam.velikost + " GB",
-            zaznam.rychlost + " MB/s",
+            zaznam.rychlost + " Mb/s",
             zaznam.rychlostDisku + " MB/s",
             zaznam.doba.toFixed(2) + " hodin"
         ];
@@ -83,9 +84,8 @@ formular.addEventListener("submit", (udalost) => {
     const velikost = velikostInput.valueAsNumber;
     const rychlost = rychlostInput.valueAsNumber;
     const rychlostDisku = rychlostDiskuInput.valueAsNumber;
-
     const doba = vypocitejDobu(velikost, rychlost, rychlostDisku);
-    const zaznam: ZaznamStahovani = {nazev, velikost,rychlost, rychlostDisku, doba};
+    const zaznam: ZaznamStahovani = {nazev, velikost, rychlost, rychlostDisku, doba};
     zaznamy.push(zaznam);
     vykresliTabulku();
     stav.textContent = "Soubor byl úspěšně přidán.";
@@ -101,3 +101,5 @@ vymazat.addEventListener("click", () => {
     vykresliTabulku();
     stav.textContent = "Všechny záznamy byly vymazány.";
 });
+
+vykresliTabulku();

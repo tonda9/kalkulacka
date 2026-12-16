@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="cs">
 
@@ -52,7 +53,7 @@
       th { @apply bg-slate-100 text-left text-xs tracking-wide text-slate-500; }
       th, td { @apply whitespace-nowrap border-b border-slate-200 px-2.5 py-3; }
       td:nth-child(2) { @apply font-semibold; }
-      td:nth-child(5) { @apply font-extrabold tabular-nums text-blue-800; }
+      td:nth-child(6) { @apply font-extrabold tabular-nums text-blue-800; }
       tbody tr { @apply hover:bg-blue-50; }
       .footnote { @apply mt-6 text-xs leading-relaxed text-slate-500; }
     }
@@ -87,10 +88,10 @@
           <label for="velikost">Velikost (GB)</label>
           <input id="velikost" name="velikost" type="number" min="0.1" max="2000" step="any" value="70" required>
           <!-- Úkol: Doplňte label a required number input id="hmotnost", min="20", max="200" step="any" pro centimetry. -->
-          <label for="rychlost"> Rychlost stahovani (mb/s)</label>
-          <input id="vyska" name="vyska" type="number" min="0.1" max="2500" step="any" value="175" required>
+          <label for="rychlost"> Rychlost stahovani (Mb/s)</label>
+          <input id="rychlost" name="rychlost" type="number" min="0.1" max="2500" step="any" value="175" required>
           <label for="rychlostDisku">Rychlost disku (MB/s)</label>
-          <input id="rychlostDisku" name="rychlostDisku"type="number" min="0.1" max="10000" step="any"value="100" required>
+          <input id="rychlostDisku" name="rychlostDisku" type="number" min="0.1" max="10000" step="any" value="100" required>
 
           <button type="submit" class="button primary">Vypočítat a přidat</button>
         </form>
@@ -104,12 +105,12 @@
             <p id="pocet" class="counter">0 záznamů</p>
           </div>
           <div class="actions">
-            <!-- Úkol: Přidejte label a select id="razeni" s hodnotami bmi-vzestupne, bmi-sestupne a jmeno. -->
+            <!-- Úkol: Přidejte label a select id="razeni" s hodnotami Delka stahovani vzestupne, Delka stahovani sestupne a jmeno. -->
             <div class="sort-control">
               <label for="razeni">Seřadit podle</label>
               <select name="razeni" id="razeni">
-                <option value="Delka stahovani vzestupne">BMI ↑</option>
-                <option value="Delka stahovani sestupne">BMI ↓</option>
+                <option value="Delka stahovani vzestupne">Doba stahování ↑</option>
+                <option value="Delka stahovani sestupne">Doba stahování ↓</option>
                 <option value="jmeno">Jméno A-Z</option>
               </select>
             </div>
@@ -119,8 +120,8 @@
 
         <p id="prazdne" class="empty-state">Zatím nejsou uloženy žádné výsledky.</p>
         <div class="table-scroll">
-          <!-- Úkol: Vytvořte tabulku id="tabulka" se sloupci pořadí, jméno, hmotnost, výška, BMI a hodnocení; tělo tabulky označte id="radky". -->
-          <table id="tabulka">
+          <!-- Úkol: Vytvořte tabulku id="tabulka" se sloupci pořadí, název souboru, velikost, rychlost stahování, rychlost disku a doba stahování; tělo tabulky označte id="radky". -->
+          <table id="tabulka" hidden>
             <thead>
             <tr>
               <th scope="col">#</th>
@@ -128,7 +129,7 @@
               <th scope="col">Velikost</th>
               <th scope="col">Rychlost stahovani</th>
               <th scope="col">rychlost disku</th>
-              <th scope="col">doba do dokonceni sthovani</th>
+              <th scope="col">doba do dokonceni stahovani</th>
             </tr>
             </thead>
             <tbody id="radky">
